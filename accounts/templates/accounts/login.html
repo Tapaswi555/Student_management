@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login | Student Management</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+        }
+
+        .left-panel {
+            background: linear-gradient(135deg, #1f2937, #111827);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .right-panel {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-card {
+            width: 380px;
+        }
+
+        .form-control {
+            border-radius: 8px;
+        }
+
+        .btn-primary {
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container-fluid h-100">
+    <div class="row h-100">
+
+        <!-- LEFT SIDE -->
+        <div class="col-md-6 left-panel">
+            <h1 class="fw-bold">Student Management</h1>
+            <p class="mt-3 text-secondary">Manage students efficiently and professionally.</p>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="col-md-6 right-panel">
+
+            <div class="form-card">
+
+                <!-- Django Messages -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}success{% endif %} text-center">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <h3 class="fw-bold mb-4">Welcome Back</h3>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Username</label>
+                        <input type="text" name="username" class="form-control" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="password" class="form-control" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Sign In
+                    </button>
+                </form>
+
+                <p class="mt-4 text-muted">
+                    Don’t have an account?
+                    <a href="{% url 'register' %}" class="fw-semibold text-decoration-none">Create one</a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+</body>
+</html>

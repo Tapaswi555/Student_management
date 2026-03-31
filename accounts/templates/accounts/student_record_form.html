@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Student Record | Student Management</title>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+
+body{
+background:linear-gradient(120deg,#1f2937,#111827);
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+font-family:'Segoe UI',sans-serif;
+}
+
+.wrapper{
+width:100%;
+max-width:720px;
+padding:20px;
+}
+
+.card{
+border:none;
+border-radius:16px;
+box-shadow:0 15px 40px rgba(0,0,0,0.35);
+padding:40px;
+}
+
+.card-header{
+background:none;
+border:none;
+text-align:center;
+margin-bottom:20px;
+}
+
+.card-header h2{
+font-weight:700;
+}
+
+.form-control{
+border-radius:8px;
+padding:10px;
+}
+
+.form-label{
+font-weight:600;
+}
+
+.btn-primary{
+border-radius:8px;
+font-weight:600;
+}
+
+.btn-secondary{
+border-radius:8px;
+}
+
+.icon{
+margin-right:8px;
+color:#2563eb;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<div class="card">
+
+<div class="card-header">
+<h2>
+<i class="fa-solid fa-user-graduate icon"></i>
+Student Academic Record
+</h2>
+<p class="text-muted">Enter the details here</p>
+</div>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="row">
+
+<div class="col-md-12 mb-3">
+<label class="form-label">
+<i class="fa-solid fa-user icon"></i>
+Student Name
+</label>
+{{ form.student_name }}
+</div>
+
+<div class="col-md-12 mb-3">
+<label class="form-label">
+<i class="fa-solid fa-book icon"></i>
+Enrolled Subject
+</label>
+{{ form.enrolled_subject }}
+</div>
+
+<div class="col-md-12 mb-4">
+<label class="form-label">
+<i class="fa-solid fa-layer-group icon"></i>
+Semester
+</label>
+{{ form.semester }}
+</div>
+
+<div class="col-md-12 mb-4">
+<label class="form-label">
+<i class="fa-solid fa-users icon"></i>
+Section
+</label>
+{{ form.section }}
+</div>
+
+<div class="col-md-12 mb-4">
+<label class="form-label">
+<i class="fa-solid fa-calendar icon"></i>
+Academic Year
+</label>
+{{ form.academic_year }}
+</div>
+
+</div>
+
+<div class="d-flex justify-content-between">
+
+<a href="{% url 'home' %}" class="btn btn-secondary">
+<i class="fa-solid fa-arrow-left"></i> Back
+</a>
+
+<button type="submit" class="btn btn-primary">
+<i class="fa-solid fa-paper-plane"></i> Submit Record
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>
